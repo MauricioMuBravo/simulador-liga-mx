@@ -265,3 +265,14 @@ tr.fuera td.eq, tr.fuera td.pts { color: var(--ink2); }
 /* Mientras se recalculan las 10,000 simulaciones */
 #tabla, .liguilla { transition: opacity .15s; }
 .calculando #tabla, .calculando .liguilla { opacity: .55; }
+
+/* Resultados ya jugados */
+.jornada.jugada { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.jornada.jugada .jornada-title { border-left-color: var(--mx-gris); }
+.match.jugado { background: transparent; border: 1px solid var(--line); }
+.marcador {
+  font-weight: 900; font-size: 16px; text-align: center; min-width: 64px;
+  padding: 4px 10px; border-radius: 8px; background: var(--bg); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) { .marcador { min-width: 52px; font-size: 15px; padding: 4px 6px; } }
