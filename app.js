@@ -1,38 +1,43 @@
-const DATOS_FECHA = "Datos tras la Jornada 15 (2 de noviembre de 2026)";
+const DATOS_FECHA = "Datos tras la Jornada 16 (8 de noviembre de 2026)";
 
 // pts = puntos, pj = partidos jugados, dg = diferencia de goles
 const TABLA = [
-  { equipo: "América",   pts: 29, pj: 15, dg: 15 },
-  { equipo: "Chivas",    pts: 29, pj: 15, dg: 11 },
-  { equipo: "Cruz Azul", pts: 29, pj: 15, dg: 10 },
-  { equipo: "Atlas",     pts: 27, pj: 15, dg: 0 },
-  { equipo: "Toluca",    pts: 24, pj: 15, dg: 10 },
-  { equipo: "Tijuana",   pts: 22, pj: 15, dg: 4 },
-  { equipo: "León",      pts: 22, pj: 15, dg: 2 },
-  { equipo: "Santos",    pts: 22, pj: 15, dg: 1 },
-  { equipo: "Monterrey", pts: 21, pj: 14, dg: 5 },
-  { equipo: "Pumas",     pts: 20, pj: 15, dg: -2 },
-  { equipo: "Querétaro", pts: 20, pj: 14, dg: -3 },
-  { equipo: "Pachuca",   pts: 19, pj: 15, dg: 6 },
-  { equipo: "San Luis",  pts: 19, pj: 15, dg: -4 },
-  { equipo: "Puebla",    pts: 16, pj: 15, dg: -6 },
-  { equipo: "Tigres",    pts: 15, pj: 15, dg: -7 },
-  { equipo: "Atlante",   pts: 14, pj: 15, dg: -8 },
-  { equipo: "Necaxa",    pts: 10, pj: 15, dg: -12 },
-  { equipo: "Juárez",    pts: 8,  pj: 15, dg: -22 },
+  { equipo: "Cruz Azul", pts: 32, pj: 16, dg: 11 },
+  { equipo: "América",   pts: 30, pj: 16, dg: 15 },
+  { equipo: "Chivas",    pts: 30, pj: 16, dg: 11 },
+  { equipo: "Toluca",    pts: 27, pj: 16, dg: 14 },
+  { equipo: "Atlas",     pts: 27, pj: 16, dg: -3 },
+  { equipo: "Santos",    pts: 25, pj: 16, dg: 3 },
+  { equipo: "León",      pts: 23, pj: 16, dg: 2 },
+  { equipo: "Pachuca",   pts: 22, pj: 16, dg: 9 },
+  { equipo: "Tijuana",   pts: 22, pj: 16, dg: 3 },
+  { equipo: "Monterrey", pts: 21, pj: 15, dg: 1 },
+  { equipo: "Pumas",     pts: 21, pj: 16, dg: -2 },
+  { equipo: "Querétaro", pts: 20, pj: 15, dg: -5 },
+  { equipo: "Puebla",    pts: 19, pj: 16, dg: -4 },
+  { equipo: "San Luis",  pts: 19, pj: 16, dg: -5 },
+  { equipo: "Tigres",    pts: 15, pj: 16, dg: -8 },
+  { equipo: "Atlante",   pts: 14, pj: 16, dg: -10 },
+  { equipo: "Necaxa",    pts: 13, pj: 16, dg: -11 },
+  { equipo: "Juárez",    pts: 11, pj: 16, dg: -21 },
+];
+
+// Resultados ya jugados (solo se muestran; sus puntos ya están en TABLA)
+// [jornada, local, visitante, goles local, goles visita]
+const JUGADOS = [
+  ["Jornada 16", "San Luis", "Juárez", 0, 1],
+  ["Jornada 16", "Necaxa", "Tijuana", 1, 0],
+  ["Jornada 16", "Atlante", "Santos", 0, 2],
+  ["Jornada 16", "Atlas", "Pachuca", 1, 4],
+  ["Jornada 16", "Tigres", "Cruz Azul", 2, 3],
+  ["Jornada 16", "Toluca", "Monterrey", 4, 0],
+  ["Jornada 16", "Pumas", "América", 2, 2],
+  ["Jornada 16", "Querétaro", "Puebla", 0, 2],
+  ["Jornada 16", "León", "Chivas", 1, 1],
 ];
 
 // Partidos que faltan: [jornada, local, visitante]
 const PARTIDOS = [
-  ["Jornada 16", "San Luis", "Juárez"],
-  ["Jornada 16", "Necaxa", "Tijuana"],
-  ["Jornada 16", "Atlante", "Santos"],
-  ["Jornada 16", "Atlas", "Pachuca"],
-  ["Jornada 16", "Tigres", "Cruz Azul"],
-  ["Jornada 16", "Toluca", "Monterrey"],
-  ["Jornada 16", "Pumas", "América"],
-  ["Jornada 16", "Querétaro", "Puebla"],
-  ["Jornada 16", "León", "Chivas"],
   ["Jornada 7 · pendiente", "Querétaro", "Monterrey"],
   ["Jornada 17", "Puebla", "San Luis"],
   ["Jornada 17", "Juárez", "Atlas"],
@@ -320,7 +325,34 @@ function pintarPartidos() {
     }
     html += `</div>`;
   }
+  html += resultadosHTML();
   $("#partidos").innerHTML = html;
+}
+
+// Resultados ya jugados, agrupados por jornada (solo lectura)
+function resultadosHTML() {
+  if (!JUGADOS.length) return "";
+  const grupos = new Map();
+  for (const r of JUGADOS) {
+    if (!grupos.has(r[0])) grupos.set(r[0], []);
+    grupos.get(r[0]).push(r);
+  }
+  let html = "";
+  for (const [jornada, lista] of grupos) {
+    html += `<div class="jornada jugada"><div class="jornada-title">${jornada} · Resultados</div>`;
+    for (const [, local, visita, gl, gv] of lista) {
+      const cl = gl > gv ? "win" : gl < gv ? "lose" : "";
+      const cv = gv > gl ? "win" : gv < gl ? "lose" : "";
+      html += `
+        <div class="match jugado">
+          ${equipoHTML(local, cl)}
+          <div class="marcador" aria-label="${local} ${gl}, ${visita} ${gv}">${gl} - ${gv}</div>
+          ${equipoVisitaHTML(visita, cv)}
+        </div>`;
+    }
+    html += `</div>`;
+  }
+  return html;
 }
 
 function textoProb(valor) {
