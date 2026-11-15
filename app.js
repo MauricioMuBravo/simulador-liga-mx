@@ -1,4 +1,4 @@
-const DATOS_FECHA = "Datos tras la Jornada 16 (8 de noviembre de 2026)";
+const DATOS_FECHA = "Datos tras la Jornada 16 y el pendiente Querétaro 0-1 Monterrey (14 de noviembre de 2026)";
 
 // pts = puntos, pj = partidos jugados, dg = diferencia de goles
 const TABLA = [
@@ -8,12 +8,12 @@ const TABLA = [
   { equipo: "Toluca",    pts: 27, pj: 16, dg: 14 },
   { equipo: "Atlas",     pts: 27, pj: 16, dg: -3 },
   { equipo: "Santos",    pts: 25, pj: 16, dg: 3 },
+  { equipo: "Monterrey", pts: 24, pj: 16, dg: 2 },
   { equipo: "León",      pts: 23, pj: 16, dg: 2 },
   { equipo: "Pachuca",   pts: 22, pj: 16, dg: 9 },
   { equipo: "Tijuana",   pts: 22, pj: 16, dg: 3 },
-  { equipo: "Monterrey", pts: 21, pj: 15, dg: 1 },
   { equipo: "Pumas",     pts: 21, pj: 16, dg: -2 },
-  { equipo: "Querétaro", pts: 20, pj: 15, dg: -5 },
+  { equipo: "Querétaro", pts: 20, pj: 16, dg: -6 },
   { equipo: "Puebla",    pts: 19, pj: 16, dg: -4 },
   { equipo: "San Luis",  pts: 19, pj: 16, dg: -5 },
   { equipo: "Tigres",    pts: 15, pj: 16, dg: -8 },
@@ -25,6 +25,7 @@ const TABLA = [
 // Resultados ya jugados (solo se muestran; sus puntos ya están en TABLA)
 // [jornada, local, visitante, goles local, goles visita]
 const JUGADOS = [
+  ["Jornada 7 · pendiente", "Querétaro", "Monterrey", 0, 1],
   ["Jornada 16", "San Luis", "Juárez", 0, 1],
   ["Jornada 16", "Necaxa", "Tijuana", 1, 0],
   ["Jornada 16", "Atlante", "Santos", 0, 2],
@@ -38,7 +39,6 @@ const JUGADOS = [
 
 // Partidos que faltan: [jornada, local, visitante]
 const PARTIDOS = [
-  ["Jornada 7 · pendiente", "Querétaro", "Monterrey"],
   ["Jornada 17", "Puebla", "San Luis"],
   ["Jornada 17", "Juárez", "Atlas"],
   ["Jornada 17", "Tijuana", "Atlante"],
