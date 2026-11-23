@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulador Apertura 2026 · Liga MX</title>
-  <meta name="description" content="Elige los resultados que faltan del Apertura 2026 y mira cómo queda la tabla y quién entra a la Liguilla.">
+  <title>Simulador Liguilla Apertura 2026 · Liga MX</title>
+  <meta name="description" content="Pon tus marcadores de la Liguilla del Apertura 2026 o deja que el modelo la juegue 10,000 veces. ¿Quién será campeón?">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
@@ -21,69 +21,45 @@
       <img class="logo" src="logo-ligamx.png" alt="Liga MX" width="253" height="200">
       <div>
         <p class="kicker">Liga MX · <span class="k-rojo">Apertura</span> <span class="k-verde">2026</span></p>
-        <h1>Simulador del torneo</h1>
+        <h1>Simulador de la Liguilla</h1>
       </div>
     </div>
-    <p class="sub">Elige quién gana cada partido que falta, o deja que el modelo lo juegue 10,000 veces. La tabla y las probabilidades se actualizan al instante.</p>
+    <p class="sub">Ya están los 8. Escribe tus marcadores de cada serie o deja que el modelo los juegue por ti. Las probabilidades se recalculan con cada resultado.</p>
     <div class="actions">
-      <button id="btn-una" class="btn primary">Simular un final posible</button>
-      <button id="btn-reset" class="btn">Reiniciar</button>
+      <button id="btn-simular" class="btn primary" type="button">🎲 Simular lo que falta</button>
+      <button id="btn-otra" class="btn" type="button">Simular otra vez</button>
+      <button id="btn-reset" class="btn" type="button">Reiniciar</button>
     </div>
     <p class="meta" id="meta"></p>
   </header>
 
-  <main class="layout">
-    <section class="panel" aria-labelledby="t-partidos">
-      <div class="panel-head">
-        <h2 id="t-partidos">Partidos que faltan</h2>
-        <p class="hint">L = gana local · E = empate · V = gana visita</p>
-      </div>
-      <div id="partidos"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="t-tabla">
-      <div class="panel-head">
-        <h2 id="t-tabla">Tabla proyectada</h2>
-        <p class="hint" id="tabla-hint">Puntos actuales + tus resultados elegidos · % sobre 10,000 torneos</p>
-      </div>
-      <div class="table-wrap">
-        <table id="tabla">
-          <thead>
-            <tr>
-              <th class="c">#</th>
-              <th>Equipo</th>
-              <th class="c hide-sm">PJ</th>
-              <th class="c">Pts</th>
-              <th class="c">DG</th>
-              <th class="r">Liguilla</th>
-              <th class="r">Líder</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
   <section class="panel liguilla" aria-labelledby="t-liguilla">
     <div class="lig-head">
       <div>
-        <h2 id="t-liguilla">Liguilla y campeón</h2>
-        <p class="hint">Cuartos 1 vs 8, 2 vs 7, 3 vs 6 y 4 vs 5 · Semis con reacomodo · Ida y vuelta, sin gol de visitante</p>
+        <h2 id="t-liguilla">Tu Liguilla</h2>
+        <p class="hint">Escribe los goles de cada partido, o toca 🎲 para simular una serie · Cuartos 1 vs 8, 2 vs 7, 3 vs 6 y 4 vs 5 · Semis con reacomodo · Ida y vuelta, sin gol de visitante</p>
       </div>
-      <button type="button" class="btn primary" data-accion="otra">Simular otra Liguilla</button>
+    </div>
+    <div class="leyenda">
+      <span><i class="lg manual"></i>Escrito por ti</span>
+      <span><i class="lg sim"></i>Simulado</span>
+      <span><i class="lg real"></i>Resultado real</span>
     </div>
     <div id="llave" class="llave-grid"></div>
+  </section>
 
-    <div class="lig-prob">
-      <h3>¿Quién llega más lejos? <span class="hint">% sobre 10,000 torneos completos</span></h3>
+  <main class="layout">
+    <section class="panel" aria-labelledby="t-prob">
+      <div class="panel-head">
+        <h2 id="t-prob">¿Quién será campeón?</h2>
+        <p class="hint">% sobre 10,000 Liguillas, respetando los resultados que ya pusiste</p>
+      </div>
       <div class="table-wrap">
         <table id="prob-liguilla">
           <thead>
             <tr>
               <th>Equipo</th>
-              <th class="r hide-sm">Liguilla</th>
-              <th class="r">Semis</th>
+              <th class="r hide-sm">Semis</th>
               <th class="r">Final</th>
               <th class="r">Campeón</th>
             </tr>
@@ -91,14 +67,43 @@
           <tbody></tbody>
         </table>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="panel" aria-labelledby="t-clasif">
+      <div class="panel-head">
+        <h2 id="t-clasif">Los 8 clasificados</h2>
+        <p class="hint">Tabla final de la fase regular · el número es su lugar en la Liguilla</p>
+      </div>
+      <div class="table-wrap">
+        <table id="clasificados">
+          <thead>
+            <tr><th class="c">#</th><th>Equipo</th><th class="c hide-sm">PJ</th><th class="c">Pts</th><th class="c">DG</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details class="desplegable">
+        <summary>Ver tabla completa</summary>
+        <div class="table-wrap">
+          <table id="tabla-completa">
+            <thead>
+              <tr><th class="c">#</th><th>Equipo</th><th class="c hide-sm">PJ</th><th class="c">Pts</th><th class="c">DG</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="desplegable">
+        <summary>Resultados de la Jornada 17</summary>
+        <div id="jornada17"></div>
+      </details>
+    </section>
+  </main>
 
   <section class="panel modelo">
     <h2>¿Cómo funciona?</h2>
-    <p>Cada equipo tiene una <b>fuerza</b>: su diferencia de goles por partido. En cada partido sin elegir, el modelo genera los goles con una <b>distribución de Poisson</b>, con ventaja para el local (1.45 goles esperados contra 1.10 del visitante, ajustados por la fuerza de cada uno). Juega lo que falta del torneo 10,000 veces y cuenta cuántas veces cada equipo terminó entre los 8 primeros y en el primer lugar.</p>
-    <p>Desempate: puntos, luego diferencia de goles; si siguen iguales, al azar. Los resultados que eliges cuentan como 1-0 o 0-0 para la diferencia de goles. Es un modelo sencillo: no toma en cuenta lesiones, rachas ni rotaciones.</p>
-    <p><b>Liguilla:</b> los 8 primeros entran directo. Cada serie es a ida y vuelta y el mejor posicionado cierra en casa. En cuartos y semifinales, si el global queda empatado, avanza el mejor posicionado. En la final, si el global queda empatado, hay prórroga de 30 minutos y, si sigue igual, penales.</p>
+    <p>Cada equipo tiene una <b>fuerza</b>: su diferencia de goles por partido en la fase regular. En cada partido sin marcador, el modelo genera los goles con una <b>distribución de Poisson</b>, con ventaja para el local (1.45 goles esperados contra 1.10 del visitante, ajustados por la fuerza de cada uno). Juega la Liguilla 10,000 veces, respetando los marcadores que escribiste, y cuenta hasta dónde llega cada equipo.</p>
+    <p><b>Reglas:</b> cada serie es a ida y vuelta y el mejor posicionado cierra en casa. En cuartos y semifinales, si el global queda empatado, avanza el mejor posicionado. En la final, si el global queda empatado, hay prórroga de 30 minutos y, si sigue igual, penales. Es un modelo sencillo: no toma en cuenta lesiones, rachas ni rotaciones.</p>
     <label class="slider">
       <span>Peso de la fuerza de cada equipo: <b id="peso-val">0.30</b></span>
       <input id="peso" type="range" min="0" max="0.8" step="0.05" value="0.30">
