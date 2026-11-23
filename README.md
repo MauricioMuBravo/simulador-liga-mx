@@ -1,8 +1,8 @@
-# ⚽ Simulador de la Liguilla · Apertura 2026 · Liga MX
+ ⚽ Simulador de la Liguilla · Apertura 2026 · Liga MX
 
 ¿Quién va a ser campeón del Apertura 2026? Ya están los 8 clasificados. Escribe tus marcadores de cada serie o deja que el modelo los juegue: la Liguilla se simula **10,000 veces en un segundo** y las probabilidades se recalculan con cada resultado.
 
-🔗 **Pruébalo aquí:** https://mauriciomubravo.github.io/NOMBRE-DEL-REPO/
+🔗 **Pruébalo aquí:** https://mauriciomubravo.github.io/simulador-liga-mx/
 
 ---
 
