@@ -8,7 +8,7 @@
  * Para actualizar durante la Liguilla: agrega cada resultado real en LIGUILLA_REAL.
  */
 
-const DATOS_FECHA = "Tabla final tras la Jornada 17 (22 de noviembre de 2026)";
+const DATOS_FECHA = "Tabla final tras la Jornada 17 · Liguilla actualizada al 29 de noviembre de 2026 (idas y vueltas del sábado)";
 
 // Tabla final de la fase regular. pts = puntos, pj = partidos jugados, dg = diferencia de goles
 const TABLA = [
@@ -55,7 +55,13 @@ const JUGADOS = [
  * Ejemplo:
  *   { alto: "Chivas", bajo: "Pachuca", ida: [1, 1], vuelta: null },
  */
-const LIGUILLA_REAL = [];
+const LIGUILLA_REAL = [
+  // Cuartos de final
+  { alto: "Chivas",    bajo: "Pachuca",   ida: [2, 1], vuelta: null },   // Pachuca 2-1 Chivas
+  { alto: "Cruz Azul", bajo: "León",      ida: [0, 4], vuelta: null },   // León 0-4 Cruz Azul
+  { alto: "América",   bajo: "Monterrey", ida: [0, 0], vuelta: [0, 2] }, // 0-0 y América 0-2 Monterrey
+  { alto: "Atlas",     bajo: "Toluca",    ida: [2, 0], vuelta: [2, 2] }, // Toluca 2-0 y Atlas 2-2 Toluca
+];
 
 // Colores de respaldo por si no carga el escudo
 const COLORES = {
