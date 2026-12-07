@@ -8,7 +8,7 @@
  * Para actualizar durante la Liguilla: agrega cada resultado real en LIGUILLA_REAL.
  */
 
-const DATOS_FECHA = "Tabla final tras la Jornada 17 · Liguilla actualizada al 6 de diciembre de 2026 (Cruz Azul, primer finalista)";
+const DATOS_FECHA = "Tabla final tras la Jornada 17 · Liguilla actualizada al 6 de diciembre de 2026 (final: Cruz Azul vs Chivas)";
 
 // Tabla final de la fase regular. pts = puntos, pj = partidos jugados, dg = diferencia de goles
 const TABLA = [
@@ -62,7 +62,7 @@ const LIGUILLA_REAL = [
   { alto: "América",   bajo: "Monterrey", ida: [0, 0], vuelta: [0, 2] }, // 0-0 y América 0-2 Monterrey
   { alto: "Atlas",     bajo: "Toluca",    ida: [2, 0], vuelta: [2, 2] }, // Toluca 2-0 y Atlas 2-2 Toluca
   // Semifinales
-  { alto: "Chivas",    bajo: "Monterrey", ida: [0, 0], vuelta: null },   // Monterrey 0-0 Chivas
+  { alto: "Chivas",    bajo: "Monterrey", ida: [0, 0], vuelta: [1, 1] }, // Monterrey 0-0 y Chivas 1-1 Monterrey
   { alto: "Cruz Azul", bajo: "Toluca",    ida: [2, 1], vuelta: [2, 0] }, // Toluca 2-1 y Cruz Azul 2-0 Toluca
   // Final: si el global empata, agrega gana: "Equipo"
 ];
